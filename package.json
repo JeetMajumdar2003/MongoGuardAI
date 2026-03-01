@@ -1,0 +1,24 @@
+{
+  "name": "mongoguard-ai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:shared": "npm run dev -w @mongoguard/shared",
+    "dev:api": "npm run dev -w @mongoguard/api",
+    "dev:web": "npm run dev -w @mongoguard/web",
+    "dev": "npm run build:shared && concurrently \"npm:dev:shared\" \"npm:dev:api\" \"npm:dev:web\"",
+    "test": "npm run build && node scripts/full-stack-smoke.mjs",
+    "test:smoke": "node scripts/full-stack-smoke.mjs",
+    "build:shared": "npm run build -w @mongoguard/shared",
+    "build:api": "npm run build -w @mongoguard/api",
+    "build:web": "npm run build -w @mongoguard/web",
+    "build": "npm run build:shared && npm run build:api && npm run build:web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}

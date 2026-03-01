@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build artifacts
+dist/
+.next/
+coverage/
+
+# environment
+.env
+.env.local
+.env.*.local
+
+# logs
+*.log
+
+# editor/system
+.DS_Store
+Thumbs.db
